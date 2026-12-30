@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arena Neon</title><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"></head><body>
+<div id="rodar">Roda o telefone para a horizontal para jogar.</div><main>
+<section id="menu"><header><h1>Arena Neon</h1><p>Luta pelo teu amor. Vence 2 rondas.</p></header>
+<div class="grelha">
+<article><h2>Jogar</h2><button data-nivel="facil">Lutar no fácil</button><button data-nivel="medio">Lutar no médio</button>
+<div><button id="verHistoria" class="sec">Ver história</button><button id="ajuda" class="sec">Como jogar</button><button id="partilhar" class="sec">Partilhar</button></div>
+<p id="info" aria-live="polite"></p>
+<label><input type="checkbox" id="som" checked> Som</label> <label><input type="checkbox" id="calmo"> Menos efeitos</label> <label><input type="checkbox" id="stats"> Estatísticas anónimas</label></article>
+<article><h2>O teu painel</h2><div id="cartoes"></div><h3>Desafio diário</h3><p id="desafio"></p><h3>Conquistas</h3><ul id="lista"></ul></article>
+</div></section>
+<div id="palco" hidden><canvas id="c" width="960" height="540" aria-label="Arena de luta"></canvas>
+<button id="saltar" hidden>Saltar história</button>
+<div id="fim" hidden><button id="denovo">Jogar de novo</button><button id="voltar" class="sec">Menu</button></div></div>
+<nav id="toque" aria-label="Controlos">
+<div><button data-k="esq" aria-label="Esquerda">◀</button><button data-k="dir" aria-label="Direita">▶</button><button data-k="salto" aria-label="Saltar">▲</button><button data-k="defesa">Defesa</button></div>
+<div><button data-k="soco">Soco</button><button data-k="chute">Chute</button><button data-k="especial">Especial</button><button data-k="fogo">Fogo</button><button data-k="investida">Investida</button><button data-k="pausa" aria-label="Pausa">II</button></div></nav>
+</main><script src="game.js"></script></body></html>

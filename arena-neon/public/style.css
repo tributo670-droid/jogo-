@@ -1,0 +1,37 @@
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+body{background:#130b2b;color:#fff5e6;font-family:"Trebuchet MS",system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px env(safe-area-inset-right) env(safe-area-inset-bottom)}
+main{width:min(100%,calc((100dvh - 110px)*16/9),1200px);min-width:min(100%,520px)}
+#palco{position:relative}canvas{width:100%;display:block;border:2px solid #ff3d81;border-radius:10px}
+.painel{position:absolute;inset:0;overflow:auto;background:#130b2be8;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;text-align:center}
+.painel>:first-child{margin-top:auto}.painel>:last-child{margin-bottom:auto}.painel[hidden]{display:none}
+h1{font:italic 900 clamp(28px,7vw,64px) Impact,sans-serif;color:#ffd23f;text-shadow:4px 4px #ff3d81}
+button{font:700 15px inherit;background:#ff3d81;color:#130b2b;border:0;border-radius:6px;padding:10px 14px;margin:2px;cursor:pointer;touch-action:none}
+button.sec{background:#3de0ff}button:focus-visible{outline:3px solid #fff}
+label{font-size:13px;display:inline-block}#info{font-size:14px;line-height:1.5;max-width:60ch}
+#toque{display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+#toque button{min-width:52px;min-height:52px}
+@media(max-width:600px){.painel{position:fixed;z-index:2}#toque{justify-content:center}}
+@media(hover:hover) and (pointer:fine){#toque{display:none}}
+
+#saltar{position:absolute;right:10px;bottom:10px;z-index:3}#saltar[hidden],#baixar[hidden]{display:none}
+#rodar{display:none;position:fixed;inset:0;z-index:9;background:#130b2b;place-items:center;text-align:center;padding:30px;font-size:22px}
+@media(pointer:coarse) and (orientation:portrait){#rodar{display:grid}}
+@media(pointer:coarse) and (orientation:landscape){
+body{padding:0;overflow:hidden;display:block}main{width:100vw;min-width:0;height:100dvh;display:grid;place-items:center}
+#palco{width:min(100vw,177.7dvh)}.painel{position:fixed;z-index:4}
+#toque{position:fixed;inset:auto max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));z-index:2;align-items:flex-end;flex-wrap:nowrap;pointer-events:none}
+#toque>div{display:grid;gap:6px;pointer-events:auto}
+#toque>div:first-child{grid-template-columns:repeat(3,56px);grid-template-areas:". salto ." "esq defesa dir"}
+#toque>div:last-child{grid-template-columns:repeat(3,64px);grid-template-areas:". . pausa" "fogo investida especial" ". soco chute"}
+#toque button{height:52px;min-width:0;margin:0;padding:0;font-size:12px;opacity:.72;border-radius:14px}
+[data-k=esq]{grid-area:esq}[data-k=dir]{grid-area:dir}[data-k=salto]{grid-area:salto}[data-k=defesa]{grid-area:defesa}
+[data-k=soco]{grid-area:soco}[data-k=chute]{grid-area:chute}[data-k=especial]{grid-area:especial}[data-k=fogo]{grid-area:fogo}[data-k=investida]{grid-area:investida}[data-k=pausa]{grid-area:pausa}}
+
+[hidden]{display:none!important}
+#menu{text-align:center}#menu header{margin-bottom:12px}
+.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+article{background:#21134a;border-top:4px solid #ff3d81;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+#cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11px}#cartoes div{background:#130b2b;border-radius:8px;padding:8px 2px}#cartoes b{display:block;font-size:20px;color:#ffd23f}
+ul{list-style:none;padding:0;text-align:left;font-size:14px;line-height:1.7}li{opacity:.55}li.ok{opacity:1}
+#fim{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+@media(pointer:coarse) and (orientation:landscape){#menu{width:100vw;height:100dvh;overflow:auto;padding:10px;align-self:start}main:has(#menu:not([hidden])){display:block}#menu h1{font-size:34px}}
